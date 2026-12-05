@@ -104,10 +104,15 @@ namespace Shared
 									});
 		}
 
-		private static HttpResponseMessage GetCustomFallbackCatAnswer(string customAnswer)
+		public static HttpResponseMessage GetCustomFallbackCatAnswer(string customAnswer)
 			=> new HttpResponseMessage() { Content = 
 												new StringContent(JsonSerializer.Serialize(new CatResponse() 
 																							{ Fact = customAnswer }), Encoding.UTF8, "application/json") };
+
+		public static HttpResponseMessage GetDefaultFallbackCatAnswer()
+			=> new HttpResponseMessage() { Content = 
+												new StringContent(JsonSerializer.Serialize(new CatResponse() 
+																							{ Fact = "Meow!" }), Encoding.UTF8, "application/json") };
 
 		private static HttpResponseMessage UsualFallbackCatAnswer 
 			=> new HttpResponseMessage() {	Content = new StringContent(JsonSerializer.Serialize(new CatResponse() { Fact = "Meow!" }), 
